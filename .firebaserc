@@ -1,5 +1,14 @@
 {
   "projects": {
     "default": "project-ffcd3a48-79da-40db-95f"
+  },
+  "targets": {
+    "project-ffcd3a48-79da-40db-95f": {
+      "hosting": {
+        "aicourses": [
+          "aicourses-sadahaq"
+        ]
+      }
+    }
   }
 }

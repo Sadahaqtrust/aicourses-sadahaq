@@ -1,6 +1,6 @@
 {
   "hosting": {
-    "site": "aicourses-sadahaq",
+    "target": "aicourses",
     "public": ".",
     "ignore": [
       "firebase.json",
