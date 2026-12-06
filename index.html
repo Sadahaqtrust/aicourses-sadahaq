@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SADAHQ AI ACADEMY | Learn the Skills That Run the Machine World</title>
+<meta name="description" content="Sadahaq AI Academy - futuristic AI courses for Gen-Z. Agentic AI, quantum computing, robotics, neural interfaces, bio-hacking and creative AI. Live cohorts, AR labs, AI tutors and free certification tracks.">
+<meta name="theme-color" content="#050A14">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Syne:wght@600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --abyss:#050A14;
+  --abyss-2:#0A1426;
+  --glass:rgba(255,255,255,.05);
+  --glass-2:rgba(255,255,255,.085);
+  --line:rgba(255,255,255,.1);
+  --line-hot:rgba(45,212,191,.4);
+  --aqua:#2DD4BF;
+  --aqua-lt:#5EEAD4;
+  --violet:#8B5CF6;
+  --indigo:#6366F1;
+  --sun:#FB923C;
+  --rose:#F43F5E;
+  --text:#EEF4FF;
+  --dim:#94A3C4;
+  --fd:"Syne","Outfit",system-ui,sans-serif;
+  --fb:"Outfit",system-ui,-apple-system,sans-serif;
+  --fm:"JetBrains Mono",ui-monospace,monospace;
+  --r:20px;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--abyss);color:var(--text);font-family:var(--fb);line-height:1.6;overflow-x:hidden;position:relative}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(1100px 620px at 78% -8%,rgba(45,212,191,.16),transparent 62%),
+    radial-gradient(900px 560px at 6% 8%,rgba(139,92,246,.17),transparent 60%),
+    radial-gradient(800px 520px at 50% 108%,rgba(251,146,60,.11),transparent 62%);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.4;
+  background-image:linear-gradient(rgba(45,212,191,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(99,102,241,.05) 1px,transparent 1px);
+  background-size:56px 56px;
+  mask-image:radial-gradient(ellipse 100% 70% at 50% 0%,#000 10%,transparent 72%);
+  -webkit-mask-image:radial-gradient(ellipse 100% 70% at 50% 0%,#000 10%,transparent 72%);
+}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{width:min(1200px,92vw);margin-inline:auto;position:relative;z-index:3}
+.tag-mono{font-family:var(--fm);letter-spacing:.2em;text-transform:uppercase}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 0;transition:.35s var(--ease)}
+.nav.solid{background:rgba(5,10,20,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line);padding:12px 0}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1.05rem;color:#04121A;
+  background:conic-gradient(from 0deg,var(--aqua),var(--indigo),var(--violet),var(--sun),var(--aqua));
+  box-shadow:0 0 26px rgba(45,212,191,.5);position:relative;transition:.5s}
+.brand-mark:hover{transform:rotate(180deg)}
+.brand-txt{font-family:var(--fd);font-weight:800;letter-spacing:.01em;line-height:1.12}
+.brand-txt small{display:block;font-family:var(--fm);font-size:.58rem;letter-spacing:.26em;color:var(--aqua);font-weight:400}
+.nav-links{display:flex;gap:26px;align-items:center}
+.nav-links a{font-size:.9rem;color:var(--dim);font-weight:500;position:relative;transition:.25s}
+.nav-links a:hover{color:var(--text)}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;background:linear-gradient(90deg,var(--aqua),var(--violet));transition:.3s var(--ease)}
+.nav-links a:hover::after{width:100%}
+.nav-act{display:flex;align-items:center;gap:10px}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--glass)}
+.lang button{padding:8px 13px;font-size:.76rem;font-weight:700;color:var(--dim);transition:.25s}
+.lang button.on{background:linear-gradient(135deg,var(--aqua),var(--indigo));color:#04121A}
+.burger{display:none;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--glass);flex-direction:column;justify-content:center;align-items:center;gap:5px}
+.burger i{width:17px;height:2px;background:var(--text);display:block;border-radius:2px;transition:.3s}
+.burger.open i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open i:nth-child(2){opacity:0}
+.burger.open i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 24px;border-radius:999px;font-weight:700;font-size:.92rem;transition:.3s var(--ease)}
+.btn-p{background:linear-gradient(115deg,var(--aqua),var(--indigo));color:#04121A;box-shadow:0 12px 34px -12px rgba(45,212,191,.85)}
+.btn-p:hover{transform:translateY(-3px);box-shadow:0 18px 46px -12px rgba(99,102,241,.85)}
+.btn-g{border:1px solid var(--line-hot);background:var(--glass);color:var(--text)}
+.btn-g:hover{background:var(--glass-2);transform:translateY(-3px);border-color:var(--aqua)}
+.btn.s{padding:10px 18px;font-size:.83rem}
+
+/* HERO */
+.hero{min-height:100svh;display:flex;align-items:center;padding:130px 0 80px;position:relative;z-index:3}
+.hero-grid{display:grid;grid-columns:1.05fr .95fr;gap:56px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border-radius:999px;border:1px solid var(--line-hot);background:var(--glass);font-family:var(--fm);font-size:.68rem;letter-spacing:.18em;color:var(--aqua);text-transform:uppercase}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--sun);box-shadow:0 0 12px var(--sun);animation:blink 1.6s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+h1{font-family:var(--fd);font-weight:800;font-size:clamp(2.5rem,6.2vw,4.7rem);line-height:1.03;letter-spacing:-.035em;margin:24px 0 20px}
+.grad{background:linear-gradient(100deg,var(--aqua-lt),var(--indigo) 48%,var(--sun));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(1rem,1.5vw,1.13rem);color:var(--dim);max-width:55ch;margin-bottom:30px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:32px}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:var(--glass);font-size:.78rem;color:var(--dim);font-weight:600}
+.chip b{color:var(--aqua);font-weight:800}
+.hero-visual{position:relative;aspect-ratio:1/1.05}
+.core{position:absolute;inset:14%;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%,rgba(94,234,212,.9),rgba(99,102,241,.7) 42%,rgba(139,92,246,.28) 68%,transparent 74%);
+  filter:blur(.4px);box-shadow:0 0 90px rgba(45,212,191,.42),inset 0 0 60px rgba(255,255,255,.14);animation:breathe 6s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.core span{font-family:var(--fm);font-size:.72rem;letter-spacing:.28em;color:#04121A;font-weight:700;text-align:center;line-height:2}
+.ring{position:absolute;border-radius:50%;border:1px dashed rgba(94,234,212,.28)}
+.r1{inset:4%;animation:spin 34s linear infinite}
+.r2{inset:24%;border-color:rgba(139,92,246,.3);animation:spin 24s linear infinite reverse}
+.r3{inset:-4%;border-color:rgba(251,146,60,.18);animation:spin 44s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.skill{position:absolute;padding:9px 14px;border-radius:12px;background:rgba(10,20,38,.86);border:1px solid var(--line);backdrop-filter:blur(10px);font-family:var(--fm);font-size:.68rem;letter-spacing:.1em;color:var(--text);animation:bob 6.5s ease-in-out infinite;white-space:nowrap}
+.skill small{display:block;font-size:.55rem;color:var(--dim);letter-spacing:.2em;margin-bottom:2px}
+.sk1{top:4%;left:-2%;animation-delay:.3s}
+.sk2{top:30%;right:-5%;animation-delay:1.4s}
+.sk3{bottom:22%;left:-6%;animation-delay:2.4s}
+.sk4{bottom:2%;right:6%;animation-delay:3.4s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+
+/* TICKER */
+.ticker{border-block:1px solid var(--line);background:var(--glass);overflow:hidden;padding:15px 0;position:relative;z-index:3}
+.ticker-track{display:flex;gap:40px;width:max-content;animation:slide 32s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker-track span{font-family:var(--fm);font-size:.74rem;letter-spacing:.22em;color:var(--dim);white-space:nowrap;display:flex;align-items:center;gap:11px}
+.ticker-track span::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--aqua);box-shadow:0 0 10px var(--aqua);transform:rotate(45deg)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+section{position:relative;z-index:3}
+.sec{padding:100px 0}
+.sec-head{max-width:720px;margin-bottom:52px}
+.eyebrow{display:block;font-family:var(--fm);font-size:.7rem;letter-spacing:.26em;color:var(--aqua);text-transform:uppercase;margin-bottom:14px}
+h2{font-family:var(--fd);font-weight:800;font-size:clamp(1.9rem,3.8vw,2.9rem);line-height:1.1;letter-spacing:-.03em}
+.sec-head p{color:var(--dim);margin-top:16px;font-size:1.02rem}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.stat{padding:30px 24px;border-radius:var(--r);background:var(--glass);border:1px solid var(--line);transition:.35s var(--ease);position:relative;overflow:hidden}
+.stat:hover{transform:translateY(-6px);border-color:var(--line-hot);background:var(--glass-2)}
+.stat b{display:block;font-family:var(--fd);font-size:2.6rem;font-weight:800;line-height:1;background:linear-gradient(115deg,var(--aqua-lt),var(--indigo));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:.84rem;color:var(--dim);display:block;margin-top:9px}
+
+/* COURSES */
+.courses{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.course{padding:26px;border-radius:var(--r);background:var(--glass);border:1px solid var(--line);transition:.4s var(--ease);position:relative;overflow:hidden;display:flex;flex-direction:column}
+.course:hover{transform:translateY(-8px);border-color:var(--line-hot);box-shadow:0 26px 58px -30px rgba(45,212,191,.8)}
+.course .ico{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;font-size:1.4rem;background:var(--glass-2);border:1px solid var(--line);margin-bottom:16px}
+.course h3{font-family:var(--fd);font-size:1.08rem;font-weight:700;margin-bottom:8px}
+.course p{font-size:.88rem;color:var(--dim);margin-bottom:16px;flex:1}
+.course-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:14px}
+.lvl{font-family:var(--fm);font-size:.6rem;letter-spacing:.16em;padding:5px 10px;border-radius:7px;text-transform:uppercase}
+.lvl.beg{border:1px solid rgba(45,212,191,.4);color:var(--aqua)}
+.lvl.int{border:1px solid rgba(99,102,241,.45);color:#A5B4FC}
+.lvl.adv{border:1px solid rgba(251,146,60,.45);color:var(--sun)}
+.price{font-family:var(--fm);font-size:.76rem;color:var(--text)}
+.price s{color:var(--dim);margin-right:5px}
+
+/* PATH */
+.path{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;margin-top:20px}
+.path::before{content:"";position:absolute;top:26px;left:8%;right:8%;height:2px;background:linear-gradient(90deg,var(--aqua),var(--indigo),var(--violet),var(--sun));opacity:.45}
+.pstep{position:relative;padding:0 20px;text-align:center}
+.pnum{width:52px;height:52px;border-radius:50%;margin:0 auto 20px;display:grid;place-items:center;font-family:var(--fm);font-weight:700;font-size:.95rem;color:#04121A;background:linear-gradient(135deg,var(--aqua),var(--indigo));box-shadow:0 0 0 8px rgba(5,10,20,.95),0 0 26px rgba(45,212,191,.4);position:relative;z-index:2}
+.pstep h3{font-family:var(--fd);font-size:1.05rem;margin-bottom:8px}
+.pstep p{font-size:.87rem;color:var(--dim)}
+
+/* FEATURES */
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feat{padding:28px;border-radius:var(--r);border:1px solid var(--line);background:linear-gradient(160deg,var(--glass),transparent);transition:.35s var(--ease)}
+.feat:hover{border-color:var(--line-hot);transform:translateY(-5px)}
+.feat .ico{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:1.25rem;background:var(--glass-2);border:1px solid var(--line);margin-bottom:15px}
+.feat h3{font-family:var(--fd);font-size:1.05rem;margin-bottom:8px}
+.feat p{font-size:.9rem;color:var(--dim)}
+
+/* SCHEDULE */
+.sched{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.slot{padding:26px;border-radius:var(--r);border:1px solid var(--line);background:var(--glass);transition:.35s var(--ease)}
+.slot:hover{transform:translateY(-5px);border-color:var(--line-hot)}
+.slot .day{font-family:var(--fm);font-size:.68rem;letter-spacing:.2em;color:var(--aqua);text-transform:uppercase}
+.slot h3{font-family:var(--fd);font-size:1.08rem;margin:9px 0 7px}
+.slot p{font-size:.87rem;color:var(--dim);margin-bottom:14px}
+.slots-meta{display:flex;gap:8px;flex-wrap:wrap}
+.mchip{font-family:var(--fm);font-size:.6rem;letter-spacing:.12em;padding:5px 9px;border-radius:6px;border:1px solid var(--line);color:var(--dim);text-transform:uppercase}
+
+/* QUOTES */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.quote{padding:28px;border-radius:var(--r);border:1px solid var(--line);background:var(--glass);position:relative}
+.quote::before{content:"“";position:absolute;top:4px;right:18px;font-family:var(--fd);font-size:4.4rem;color:rgba(45,212,191,.22);line-height:1}
+.quote p{font-size:.95rem;color:var(--text);margin-bottom:16px;position:relative;z-index:1}
+.quote .who{display:flex;align-items:center;gap:12px}
+.avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#04121A;background:linear-gradient(135deg,var(--aqua),var(--indigo));font-size:.9rem}
+.quote .who b{display:block;font-size:.9rem}
+.quote .who span{font-size:.78rem;color:var(--dim)}
+
+/* CTA */
+.cta{text-align:center;padding:88px 30px;border-radius:34px;border:1px solid var(--line-hot);background:radial-gradient(ellipse at 50% 0%,rgba(45,212,191,.16),transparent 62%),radial-gradient(ellipse at 82% 100%,rgba(251,146,60,.13),transparent 60%),var(--abyss-2);position:relative;overflow:hidden}
+.cta h2{margin-bottom:16px}
+.cta p{color:var(--dim);max-width:55ch;margin:0 auto 30px}
+
+/* FOOTER */
+footer{border-top:1px solid var(--line);padding:52px 0 34px;position:relative;z-index:3}
+.f-in{display:flex;justify-content:space-between;gap:34px;flex-wrap:wrap;margin-bottom:34px}
+.f-col h4{font-family:var(--fm);font-size:.66rem;letter-spacing:.22em;color:var(--aqua);margin-bottom:14px;text-transform:uppercase}
+.f-col a{display:block;font-size:.9rem;color:var(--dim);padding:4px 0;transition:.22s}
+.f-col a:hover{color:var(--text);transform:translateX(4px)}
+.f-bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:22px;border-top:1px solid var(--line);font-size:.82rem;color:var(--dim)}
+
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:1080px){
+  .courses{grid-template-columns:repeat(2,1fr)}
+  .feats,.sched,.quotes{grid-template-columns:repeat(2,1fr)}
+  .path{grid-template-columns:repeat(2,1fr);gap:40px 0}
+  .path::before{display:none}
+}
+@media(max-width:1000px){
+  .hero-grid{grid-template-columns:1fr;gap:46px}
+  .hero-visual{max-width:500px;margin-inline:auto}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .nav-links{position:fixed;inset:64px 0 auto;background:rgba(5,10,20,.97);backdrop-filter:blur(18px);border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;padding:22px 5vw;gap:18px;transform:translateY(-130%);transition:.4s var(--ease);z-index:99}
+  .nav-links.open{transform:none}
+  .burger{display:flex}
+  .nav-links a{font-size:1rem}
+}
+@media(max-width:640px){
+  .sec{padding:74px 0}
+  .courses,.feats,.sched,.quotes,.stats,.path{grid-template-columns:1fr}
+  .hero{padding-top:110px}
+  .skill{display:none}
+  .cta{padding:62px 20px}
+  .btn{width:100%}
+  .hero-cta{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a href="/" class="brand">
+      <div class="brand-mark">◎</div>
+      <div class="brand-txt">AI ACADEMY<small>Sadahaq · Est. Machine Age</small></div>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#courses" data-i18n="nav_courses">Courses</a>
+      <a href="#path" data-i18n="nav_path">Path</a>
+      <a href="#live" data-i18n="nav_live">Live cohorts</a>
+      <a href="#start" data-i18n="nav_start">Start</a>
+    </nav>
+    <div class="nav-act">
+      <div class="lang" role="group" aria-label="Language">
+        <button class="on" data-lang="en">EN</button>
+        <button data-lang="hi">हिं</button>
+      </div>
+      <a href="#start" class="btn btn-p s" data-i18n="cta_enroll">Enroll free</a>
+      <button class="burger" id="burger" aria-label="Menu"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>Agentic AI</span><span>Quantum Computing</span><span>Robotics</span><span>Neural Interfaces</span><span>Synthetic Biology</span><span>Computer Vision</span><span>Prompt Craft</span><span>Edge Models</span><span>AI Ethics</span><span>Generative Worlds</span>
+    <span>Agentic AI</span><span>Quantum Computing</span><span>Robotics</span><span>Neural Interfaces</span><span>Synthetic Biology</span><span>Computer Vision</span><span>Prompt Craft</span><span>Edge Models</span><span>AI Ethics</span><span>Generative Worlds</span>
+  </div>
+</div>
+
+<main>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill"><span class="dot"></span><span data-i18n="hero_badge">New cohorts open · learn by building</span></span>
+      <h1><span data-i18n="hero_t1">Learn the skills</span> <span class="grad" data-i18n="hero_t2">that run</span> <span data-i18n="hero_t3">the machine world.</span></h1>
+      <p class="lead" data-i18n="hero_lead">The job market just rewrote itself. Sadahaq AI Academy teaches the new stack — agentic systems, quantum logic, robotics, neural interfaces — through live cohorts, AR labs and AI tutors that never make you feel dumb for asking.</p>
+      <div class="hero-cta">
+        <a href="#start" class="btn btn-p" data-i18n="hero_cta1">Start learning free</a>
+        <a href="#courses" class="btn btn-g" data-i18n="hero_cta2">Browse 40+ courses</a>
+      </div>
+      <div class="chips">
+        <span class="chip"><b>₹0</b> <span data-i18n="chip1">core tracks</span></span>
+        <span class="chip"><b>4</b> <span data-i18n="chip2">live cohorts weekly</span></span>
+        <span class="chip"><b>1:1</b> <span data-i18n="chip3">AI mentor</span></span>
+        <span class="chip"><b>∞</b> <span data-i18n="chip4">replay access</span></span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
+      <div class="core"><span>AI<br>ACADEMY<br>CORE</span></div>
+      <div class="skill sk1"><small>Module 01</small>Agentic Systems</div>
+      <div class="skill sk2"><small>Module 02</small>Quantum Logic</div>
+      <div class="skill sk3"><small>Module 03</small>Neural Interfaces</div>
+      <div class="skill sk4"><small>Module 04</small>Generative Worlds</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:40px">
+  <div class="wrap">
+    <div class="stats reveal">
+      <div class="stat"><b data-count="86" data-suffix="k+">0</b><span data-i18n="s1">Learners onboarded</span></div>
+      <div class="stat"><b data-count="42" data-suffix="">0</b><span data-i18n="s2">Live & self-paced tracks</span></div>
+      <div class="stat"><b data-count="93" data-suffix="%">0</b><span data-i18n="s3">Finish what they start</span></div>
+      <div class="stat"><b data-count="210" data-suffix="+">0</b><span data-i18n="s4">Hiring partners</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="courses">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-i18n="c_eyebrow">01 · The catalogue</span>
+      <h2 data-i18n="c_h">Courses for the world that is arriving, not the one that left.</h2>
+      <p data-i18n="c_p">Every track is built backwards from a real job description in the next economy. Theory, tools, a portfolio project and a mentor who reviews your work like it matters.</p>
+    </div>
+    <div class="courses">
+      <article class="course reveal">
+        <div class="ico">🧠</div>
+        <h3 data-i18n="k1">Agentic AI Engineering</h3>
+        <p data-i18n="k1d">Build autonomous agents that plan, use tools, spawn sub-agents and ship real work. Ship a working agent by week six.</p>
+        <div class="course-foot"><span class="lvl int">Intermediate</span><span class="price"><s>₹4,999</s>Free</span></div>
+      </article>
+      <article class="course reveal">
+        <div class="ico">⚛️</div>
+        <h3 data-i18n="k2">Quantum Computing Basics</h3>
+        <p data-i18n="k2d">Qubits, entanglement and real circuits on real hardware. No physics degree required, no hand-waving allowed.</p>
+        <div class="course-foot"><span class="lvl adv">Advanced</span><span class="price"><s>₹6,999</s>Free</span></div>
+      </article>
+      <article class="course reveal">
+        <div class="ico">🤖</div>
+        <h3 data-i18n="k3">Robotics & Embodied AI</h3>
+        <p data-i18n="k3d">Computer vision, motion planning and sim-to-real. Assemble a robot arm and teach it to pick things up.</p>
+        <div class="course-foot"><span class="lvl int">Intermediate</span><span class="price"><s>₹7,999</s>Free</span></div>
+      </article>
+      <article class="course reveal">
+        <div class="ico">🧬</div>
+        <h3 data-i18n="k4">Synthetic Biology & Bio-AI</h3>
+        <p data-i18n="k4d">DNA, protein models and machine learning on biological data. Build a diagnostic model on an open dataset.</p>
+        <div class="course-foot"><span class="lvl adv">Advanced</span><span class="price">₹5,499</span></div>
+      </article>
+      <article class="course reveal">
+        <div class="ico">👁️</div>
+        <h3 data-i18n="k5">Computer Vision Studio</h3>
+        <p data-i18n="k5d">From pixels to production: detection, segmentation, edge deployment and the failure modes nobody teaches you.</p>
+        <div class="course-foot"><span class="lvl beg">Beginner</span><span class="price">Free</span></div>
+      </article>
+      <article class="course reveal">
+        <div class="ico">✍️</div>
+        <h3 data-i18n="k6">Prompt Craft & Reasoning</h3>
+        <p data-i18n="k6d">Chain-of-thought, tool use, eval loops and jailbreak defence. Write prompts that survive contact with production.</p>
+        <div class="course-foot"><span class="lvl beg">Beginner</span><span class="price">Free</span></div>
+      </article>
+      <article class="course reveal">
+        <div class="ico">🎮</div>
+        <h3 data-i18n="k7">Generative Worlds</h3>
+        <p data-i18n="k7d">Build worlds, characters and games with generative models. Ship an interactive piece that people actually replay.</p>
+        <div class="course-foot"><span class="lvl int">Intermediate</span><span class="price">₹3,999</span></div>
+      </article>
+      <article class="course reveal">
+        <div class="ico">⚖️</div>
+        <h3 data-i18n="k8">AI Ethics & Governance</h3>
+        <p data-i18n="k8d">Bias, privacy, accountability and regulation. Learn to defend the systems you are building. Free for all.</p>
+        <div class="course-foot"><span class="lvl beg">Beginner</span><span class="price">Free</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="path">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-i18n="pa_eyebrow">02 · The path</span>
+      <h2 data-i18n="pa_h">Zero to hired in one loop.</h2>
+      <p data-i18n="pa_p">A structure that respects your time. Watch, build, get reviewed, show up. Repeat until the job finds you.</p>
+    </div>
+    <div class="path">
+      <div class="pstep reveal"><div class="pnum">01</div><h3 data-i18n="pa1">Diagnose</h3><p data-i18n="pa1d">A 20-minute skill scan maps what you already know to what the next economy will pay for.</p></div>
+      <div class="pstep reveal"><div class="pnum">02</div><h3 data-i18n="pa2">Learn</h3><p data-i18n="pa2d">Short modules, live sessions and an AI tutor that answers at 3am. Learn in public, ship weekly.</p></div>
+      <div class="pstep reveal"><div class="pnum">03</div><h3 data-i18n="pa3">Build</h3><p data-i18n="pa3d">Every module ends with something real you can show. Portfolio over certificates, every single time.</p></div>
+      <div class="pstep reveal"><div class="pnum">04</div><h3 data-i18n="pa4">Get placed</h3><p data-i18n="pa4d">Portfolio review, mock loops, referrals and a hiring board with 210+ partner teams.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="live">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-i18n="l_eyebrow">03 · Live cohorts</span>
+      <h2 data-i18n="l_h">Four new cohorts every week. Join whenever.</h2>
+      <p data-i18n="l_p">Live beats passive. These cohorts run in small rooms with real mentors, real deadlines and real feedback loops.</p>
+    </div>
+    <div class="sched">
+      <div class="slot reveal">
+        <div class="day" data-i18n="l_d1">Mon · Wed · Fri</div>
+        <h3 data-i18n="l1">Agentic AI Sprint</h3>
+        <p data-i18n="l1d">Evening cohort, six weeks, project-first. Mentored by engineers shipping agents in production.</p>
+        <div class="slots-meta"><span class="mchip">6 weeks</span><span class="mchip">18:00 IST</span><span class="mchip">Seats: 40</span></div>
+      </div>
+      <div class="slot reveal">
+        <div class="day" data-i18n="l_d2">Tue · Thu</div>
+        <h3 data-i18n="l2">Quantum Lab</h3>
+        <p data-i18n="l2d">Hands-on hardware access, notebooks included. Small group so nobody gets lost.</p>
+        <div class="slots-meta"><span class="mchip">8 weeks</span><span class="mchip">19:30 IST</span><span class="mchip">Seats: 24</span></div>
+      </div>
+      <div class="slot reveal">
+        <div class="day" data-i18n="l_d3">Sat · Sun</div>
+        <h3 data-i18n="l3">Weekend Builder Lab</h3>
+        <p data-i18n="l3d">Two intensive days, one complete project, zero theory without a demo attached.</p>
+        <div class="slots-meta"><span class="mchip">2 days</span><span class="mchip">10:00 IST</span><span class="mchip">Seats: 60</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="why">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-i18n="w_eyebrow">04 · Why it works</span>
+      <h2 data-i18n="w_h">Built for people who would rather be building.</h2>
+    </div>
+    <div class="feats">
+      <div class="feat reveal"><div class="ico">🧿</div><h3 data-i18n="w1">AI Tutor That Knows You</h3><p data-i18n="w1d">It learns your gaps, repeats what you missed and never lets a question die in a forum.</p></div>
+      <div class="feat reveal"><div class="ico">🕶️</div><h3 data-i18n="w2">AR & VR Labs</h3><p data-i18n="w2d">Walk inside a molecule, hold a qubit, pilot a drone. Concepts stick when your body is in the room.</p></div>
+      <div class="feat reveal"><div class="ico">🧑‍🏫</div><h3 data-i18n="w3">Human Mentors Too</h3><p data-i18n="w3d">AI for practice, humans for judgement. Every cohort includes mentors who actually work in the field.</p></div>
+      <div class="feat reveal"><div class="ico">🛠️</div><h3 data-i18n="w4">Starter Repo Included</h3><p data-i18n="w4d">Every course ships with a working codebase, cloud credits and a clean path to your first commit.</p></div>
+      <div class="feat reveal"><div class="ico">📜</div><h3 data-i18n="w5">Certificates That Mean Something</h3><p data-i18n="w5d">Issued only after you build and pass a live review. Verified by employers, not by PDF generators.</p></div>
+      <div class="feat reveal"><div class="ico">🌐</div><h3 data-i18n="w6">Community of Builders</h3><p data-i18n="w6d">Study groups, hack nights and demo days. The people you learn with become the people you build with.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-i18n="q_eyebrow">05 · Learner signal</span>
+      <h2 data-i18n="q_h">They came to learn AI. They left with a job.</h2>
+    </div>
+    <div class="quotes">
+      <div class="quote reveal"><p data-i18n="q1">I had zero coding background. The agent sprint made me ship a working tool in five weeks. I now run automation for a logistics startup in Rohtak.</p><div class="who"><div class="avatar">A</div><div><b>Ananya</b><span data-i18n="q1r">Automation Engineer · 22</span></div></div></div>
+      <div class="quote reveal"><p data-i18n="q2">The quantum lab is the real thing — actual hardware, actual errors, actual debugging. My internship came out of a weekend cohort.</p><div class="who"><div class="avatar">V</div><div><b>Vivek</b><span data-i18n="q2r">Research Intern · 20</span></div></div></div>
+      <div class="quote reveal"><p data-i18n="q3">The AI tutor never made me feel slow. It just kept showing up until it clicked. Ethics track made me the person my team asks when it gets weird.</p><div class="who"><div class="avatar">S</div><div><b>Simran</b><span data-i18n="q3r">AI Product Associate · 24</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="start">
+  <div class="wrap">
+    <div class="cta reveal">
+      <span class="eyebrow" data-i18n="st_eyebrow">Enrolment open</span>
+      <h2 data-i18n="st_h">Your future self is already waiting for this.</h2>
+      <p data-i18n="st_p">Free core tracks, no card, no sales call. Sign up, take the skill scan, and we will tell you exactly where to start — even if that is a gentle no.</p>
+      <div class="hero-cta" style="justify-content:center">
+        <a href="#start" class="btn btn-p" data-i18n="st_btn">Create free account</a>
+        <a href="#courses" class="btn btn-g" data-i18n="st_btn2">Take a skill scan</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-in">
+      <div class="f-col" style="max-width:280px">
+        <div class="brand" style="margin-bottom:14px">
+          <div class="brand-mark">◎</div>
+          <div class="brand-txt">AI ACADEMY<small>Sadahaq · Est. Machine Age</small></div>
+        </div>
+        <p style="color:var(--dim);font-size:.9rem" data-i18n="f_note">Learning infrastructure from Sadahaq for the generation that will build what comes next. Made in Haryana, open to everywhere.</p>
+      </div>
+      <div class="f-col">
+        <h4 data-i18n="f_h1">Learn</h4>
+        <a href="#courses" data-i18n="nav_courses">Courses</a>
+        <a href="#path" data-i18n="nav_path">Path</a>
+        <a href="#live" data-i18n="nav_live">Live cohorts</a>
+        <a href="#start" data-i18n="nav_start">Start</a>
+      </div>
+      <div class="f-col">
+        <h4 data-i18n="f_h2">Sadahaq</h4>
+        <a href="https://sadahaq.org">Home</a>
+        <a href="https://startup.sadahaq.org">NOVA Startup</a>
+        <a href="https://startup-fund.sadahaq.org">Startup Fund</a>
+        <a href="https://sadahaq.org/contact">Contact</a>
+      </div>
+      <div class="f-col">
+        <h4 data-i18n="f_h3">Community</h4>
+        <a href="https://sadahaq.org" data-i18n="f_c1">Discord</a>
+        <a href="https://sadahaq.org" data-i18n="f_c2">Hack nights</a>
+        <a href="https://sadahaq.org" data-i18n="f_c3">Demo day</a>
+      </div>
+    </div>
+    <div class="f-bot">
+      <span>© <span id="yr"></span> Sadahaq · AI Academy</span>
+      <span data-i18n="f_legal">Curriculum for the era ahead. No future institutions were consulted.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var T={
+    en:{nav_courses:"Courses",nav_path:"Path",nav_live:"Live cohorts",nav_start:"Start",cta_enroll:"Enroll free",
+      hero_badge:"New cohorts open · learn by building",hero_t1:"Learn the skills",hero_t2:"that run",hero_t3:"the machine world.",
+      hero_lead:"The job market just rewrote itself. Sadahaq AI Academy teaches the new stack — agentic systems, quantum logic, robotics, neural interfaces — through live cohorts, AR labs and AI tutors that never make you feel dumb for asking.",
+      hero_cta1:"Start learning free",hero_cta2:"Browse 40+ courses",chip1:"core tracks",chip2:"live cohorts weekly",chip3:"AI mentor",chip4:"replay access",
+      s1:"Learners onboarded",s2:"Live & self-paced tracks",s3:"Finish what they start",s4:"Hiring partners",
+      c_eyebrow:"01 · The catalogue",c_h:"Courses for the world that is arriving, not the one that left.",c_p:"Every track is built backwards from a real job description in the next economy. Theory, tools, a portfolio project and a mentor who reviews your work like it matters.",
+      k1:"Agentic AI Engineering",k1d:"Build autonomous agents that plan, use tools, spawn sub-agents and ship real work. Ship a working agent by week six.",
+      k2:"Quantum Computing Basics",k2d:"Qubits, entanglement and real circuits on real hardware. No physics degree required, no hand-waving allowed.",
+      k3:"Robotics & Embodied AI",k3d:"Computer vision, motion planning and sim-to-real. Assemble a robot arm and teach it to pick things up.",
+      k4:"Synthetic Biology & Bio-AI",k4d:"DNA, protein models and machine learning on biological data. Build a diagnostic model on an open dataset.",
+      k5:"Computer Vision Studio",k5d:"From pixels to production: detection, segmentation, edge deployment and the failure modes nobody teaches you.",
+      k6:"Prompt Craft & Reasoning",k6d:"Chain-of-thought, tool use, eval loops and jailbreak defence. Write prompts that survive contact with production.",
+      k7:"Generative Worlds",k7d:"Build worlds, characters and games with generative models. Ship an interactive piece that people actually replay.",
+      k8:"AI Ethics & Governance",k8d:"Bias, privacy, accountability and regulation. Learn to defend the systems you are building. Free for all.",
+      pa_eyebrow:"02 · The path",pa_h:"Zero to hired in one loop.",pa_p:"A structure that respects your time. Watch, build, get reviewed, show up. Repeat until the job finds you.",
+      pa1:"Diagnose",pa1d:"A 20-minute skill scan maps what you already know to what the next economy will pay for.",
+      pa2:"Learn",pa2d:"Short modules, live sessions and an AI tutor that answers at 3am. Learn in public, ship weekly.",
+      pa3:"Build",pa3d:"Every module ends with something real you can show. Portfolio over certificates, every single time.",
+      pa4:"Get placed",pa4d:"Portfolio review, mock loops, referrals and a hiring board with 210+ partner teams.",
+      l_eyebrow:"03 · Live cohorts",l_h:"Four new cohorts every week. Join whenever.",l_p:"Live beats passive. These cohorts run in small rooms with real mentors, real deadlines and real feedback loops.",
+      l_d1:"Mon · Wed · Fri",l1:"Agentic AI Sprint",l1d:"Evening cohort, six weeks, project-first. Mentored by engineers shipping agents in production.",
+      l_d2:"Tue · Thu",l2:"Quantum Lab",l2d:"Hands-on hardware access, notebooks included. Small group so nobody gets lost.",
+      l_d3:"Sat · Sun",l3:"Weekend Builder Lab",l3d:"Two intensive days, one complete project, zero theory without a demo attached.",
+      w_eyebrow:"04 · Why it works",w_h:"Built for people who would rather be building.",
+      w1:"AI Tutor That Knows You",w1d:"It learns your gaps, repeats what you missed and never lets a question die in a forum.",
+      w2:"AR & VR Labs",w2d:"Walk inside a molecule, hold a qubit, pilot a drone. Concepts stick when your body is in the room.",
+      w3:"Human Mentors Too",w3d:"AI for practice, humans for judgement. Every cohort includes mentors who actually work in the field.",
+      w4:"Starter Repo Included",w4d:"Every course ships with a working codebase, cloud credits and a clean path to your first commit.",
+      w5:"Certificates That Mean Something",w5d:"Issued only after you build and pass a live review. Verified by employers, not by PDF generators.",
+      w6:"Community of Builders",w6d:"Study groups, hack nights and demo days. The people you learn with become the people you build with.",
+      q_eyebrow:"05 · Learner signal",q_h:"They came to learn AI. They left with a job.",
+      q1:"I had zero coding background. The agent sprint made me ship a working tool in five weeks. I now run automation for a logistics startup in Rohtak.",
+      q1r:"Automation Engineer · 22",q2:"The quantum lab is the real thing — actual hardware, actual errors, actual debugging. My internship came out of a weekend cohort.",
+      q2r:"Research Intern · 20",q3:"The AI tutor never made me feel slow. It just kept showing up until it clicked. Ethics track made me the person my team asks when it gets weird.",
+      q3r:"AI Product Associate · 24",
+      st_eyebrow:"Enrolment open",st_h:"Your future self is already waiting for this.",st_p:"Free core tracks, no card, no sales call. Sign up, take the skill scan, and we will tell you exactly where to start — even if that is a gentle no.",
+      st_btn:"Create free account",st_btn2:"Take a skill scan",
+      f_note:"Learning infrastructure from Sadahaq for the generation that will build what comes next. Made in Haryana, open to everywhere.",
+      f_h1:"Learn",f_h2:"Sadahaq",f_h3:"Community",f_c1:"Discord",f_c2:"Hack nights",f_c3:"Demo day",
+      f_legal:"Curriculum for the era ahead. No future institutions were consulted."},
+    hi:{nav_courses:"कोर्स",nav_path:"पाथ",nav_live:"लाइव कोहोर्ट",nav_start:"शुरू करें",cta_enroll:"मुफ़्त जुड़ें",
+      hero_badge:"नए कोहोर्ट खुले · बनाकर सीखो",hero_t1:"वो स्किल्स सीखो",hero_t2:"जो",hero_t3:"मशीनों की दुनिया चलाती हैं।",
+      hero_lead:"जॉब मार्केट ने अभी-अभी खुद को दोबारा लिखा है। सदाहक एआई एकेडमी नया स्टैक सिखाता है — एजेंटिक सिस्टम, क्वांटम लॉजिक, रोबोटिक्स, न्यूरल इंटरफ़ेस — लाइव कोहोर्ट, AR लैब और ऐसे एआई ट्यूटर के साथ जो सवाल पूछने पर कभी मूर्ख नहीं महसूस कराते।",
+      hero_cta1:"मुफ़्त सीखना शुरू करो",hero_cta2:"40+ कोर्स देखो",chip1:"कोर ट्रैक मुफ़्त",chip2:"हर हफ्ते लाइव कोहोर्ट",chip3:"एआई मेंटर",chip4:"अनलिमिटेड रीप्ले",
+      s1:"जुड़े लर्नर्स",s2:"लाइव और सेल्फ-पेस्ड ट्रैक",s3:"जो शुरू करते हैं वो पूरा करते हैं",s4:"हायरिंग पार्टनर्स",
+      c_eyebrow:"01 · कोर्स कैटलॉग",c_h:"जो दुनिया आ रही है उसके लिए कोर्स — जो चली गई उसके लिए नहीं।",c_p:"हर ट्रैक अगली अर्थव्यवस्था की असली जॉब डिस्क्रिप्शन से उल्टी दिशा में बनता है। थ्योरी, टूल्स, पोर्टफोलियो प्रोजेक्ट और ऐसा मेंटर जो तुम्हारा काम असल में देखता है।",
+      k1:"एजेंटिक एआई इंजीनियरिंग",k1d:"ऐसे ऑटोनॉमस एजेंट बनाओ जो प्लान बनाएँ, टूल्स इस्तेमाल करें, सब-एजेंट स्पॉन करें और असली काम निकालें। छह हफ्ते में वर्किंग एजेंट तैयार।",
+      k2:"क्वांटम कंप्यूटिंग बेसिक्स",k2d:"क्यूबिट, एन्टेंगलमेंट और असली हार्डवेयर पर असली सर्किट। न फिज़िक्स डिग्री चाहिए, न हाथ-हिलाने वाली बातें।",
+      k3:"रोबोटिक्स और एम्बॉडी एआई",k3d:"कंप्यूटर विज़न, मोशन प्लानिंग और सिम-टू-रियल। रोबोट आर्म बनाओ और उसे चीज़ें उठाना सिखाओ।",
+      k4:"सिंथेटिक बायोलॉजी और बायो-एआई",k4d:"डीएनए, प्रोटीन मॉडल और बायोलॉजिकल डेटा पर मशीन लर्निंग। ओपन डेटा पर डायग्नोस्टिक मॉडल बनाओ।",
+      k5:"कंप्यूटर विज़न स्टूडियो",k5d:"पिक्सेल से प्रोडक्शन तक: डिटेक्शन, सेगमेंटेशन, एज डिप्लॉयमेंट और वो फ़ेल्योर मोड्स जो कोई नहीं सिखाता।",
+      k6:"प्रॉम्प्ट क्राफ्ट और रीज़निंग",k6d:"चेन-ऑफ-थॉट, टूल यूज़, इवल लूप्स और जेलब्रेक डिफेंस। ऐसे प्रॉम्प्ट लिखो जो प्रोडक्शन में टिकते हैं।",
+      k7:"जनरेटिव वर्ल्ड्स",k7d:"जनरेटिव मॉडल से दुनिया, किरदार और गेम्स बनाओ। ऐसा इंटरैक्टिव पीस बनाओ जो लोग दोबारा चलाएँ।",
+      k8:"एआई एथिक्स और गवर्नेंस",k8d:"बायस, प्राइवेसी, जवाबदेहिता और नियम। जिस सिस्टम को बना रहे हो उसकी रक्षा सीखो। सबके लिए मुफ़्त।",
+      pa_eyebrow:"02 · पाथ",pa_h:"शून्य से नौकरी तक, एक ही लूप में।",pa_p:"एक ढांचा जो तुम्हारे सम्मान का ख्याल रखता है। देखो, बनाओ, रिव्यू पाओ, सामने आओ। जब तक काम न मिल जाए दोहराओ।",
+      pa1:"डायग्नोस",pa1d:"बीस मिनट का स्किल स्कैन बताता है कि तुम्हें क्या आता है और अगली अर्थव्यवस्था किस चीज़ की क़ीमत देगी।",
+      pa2:"सीखो",pa2d:"छोटे मॉड्यूल, लाइव सेशन और रात तीन बजे जवाब देने वाला एआई ट्यूटर। सबके सामने सीखो, हर हफ्ते कुछ बनाओ।",
+      pa3:"बनाओ",pa3d:"हर मॉड्यूल किसी असली चीज़ पर खत्म होता है जो दिखाई जा सके। सर्टिफिकेट से ज़्यादा पोर्टफोलियो, हमेशा।",
+      pa4:"प्लेसमेंट",pa4d:"पोर्टफोलियो रिव्यू, मॉक इंटरव्यू, रेफ़रल और 210+ पार्टनर टीमों का हायरिंग बोर्ड।",
+      l_eyebrow:"03 · लाइव कोहोर्ट",l_h:"हर हफ्ते चार नए कोहोर्ट। जब चाहो जुड़ो।",l_p:"लाइव बेहतर है पैसिव से। ये कोहोर्ट छोटे कमरों में चलते हैं — असली मेंटर, असली डेडलाइन, असली फीडबैक।",
+      l_d1:"सोम · बुध · शुक्र",l1:"एजेंटिक एआई स्प्रिंट",l1d:"शाम का कोहोर्ट, छह हफ्ते, प्रोजेक्ट-फर्स्ट। प्रोडक्शन में एजेंट भेजने वाले इंजीनियर मेंटर।",
+      l_d2:"मंगल · गुरु",l2:"क्वांटम लैब",l2d:"हैंड्स-ऑन हार्डवेयर एक्सेस, नोटबुक्स सहित। छोटा ग्रुप ताकि कोई पीछे न रह जाए।",
+      l_d3:"शनि · रवि",l3:"वीकेंड बिल्डर लैब",l3d:"दो इंटेंसिव दिन, एक पूरा प्रोजेक्ट, और ऐसा कोई थ्योरी नहीं जिसके साथ डेमो न हो।",
+      w_eyebrow:"04 · यह क्यों काम करता है",w_h:"उनके लिए बना जो बनाना पसंद करते हैं।",
+      w1:"ऐआई ट्यूटर जो तुम्हें जानता है",w1d:"तुम्हारी कमियाँ पहचानता है, छूटा हुआ दोहराता है और किसी सवाल को फ़ोरम में दफ़न होने नहीं देता।",
+      w2:"AR और VR लैब",w2d:"एक अणु के अंदर चलो, क्यूबिट हाथ में पकड़ो, ड्रोन उड़ाओ। जब शरीर भी मौजूद हो तो कॉन्सेप्ट पक्का बैठता है।",
+      w3:"इंसानी मेंटर भी",w3d:"प्रैक्टिस के लिए एआई, फ़ैसले के लिए इंसान। हर कोहोर्ट में असली फ़ील्ड के मेंटर होते हैं।",
+      w4:"स्टार्टर रिपो सहित",w4d:"हर कोर्स के साथ वर्किंग कोडबेस, क्लाउड क्रेडिट और पहले कमिट तक का साफ रास्ता।",
+      w5:"ऐसे सर्टिफिकेट जिनका मतलब हो",w5d:"सिर्फ बनाने और लाइव रिव्यू पास करने के बाद मिलते हैं। नियोक्ता मानते हैं, पीडीएफ जनरेटर नहीं।",
+      w6:"बिल्डरों की कम्युनिटी",w6d:"स्टडी ग्रुप, हैक नाइट्स और डेमो डे। जिनके साथ सीखते हो वही बनाते हो।",
+      q_eyebrow:"05 · लर्नर सिग्नल",q_h:"एआई सीखने आए। नौकरी लेकर गए।",
+      q1:"मेरा कोडिंग बैकग्राउंड एकदम ज़ीरो था। एजेंट स्प्रिंट ने पाँच हफ्ते में काम करती टूल बना दी। अब रोहतक की एक लॉजिस्टिक्स कंपनी में ऑटोमेशन चलाता हूँ।",
+      q1r:"ऑटोमेशन इंजीनियर · 22",q2:"क्वांटम लैब असली है — असली हार्डवेयर, असली एरर, असली डीबगिंग। मेरी इंटर्नशिप वीकेंड कोहोर्ट से निकली।",
+      q2r:"रिसर्च इंटर्न · 20",q3:"एआई ट्यूटर ने कभी मुझे धीमा नहीं महसूस कराया। बस तब तक आता रहा जब तक समझ न आ गया। एथिक्स ट्रैक ने मुझे वो इंसान बना दिया जिससे टीम अजीब हालत में पूछती है।",
+      q3r:"एआई प्रोडक्ट एसोसिएट · 24",
+      st_eyebrow:"एनरोलमेंट खुला",st_h:"तुम्हारा फ़्यूचर सेल्फ़ इंतज़ार कर रहा है।",st_p:"कोर ट्रैक मुफ़्त, न कार्ड, न सेल्स कॉल। साइन अप करो, स्किल स्कैन दो — हम बताएँगे कि शुरू कहाँ से करो, भले ही जवाब प्यार से ना हो।",
+      st_btn:"मुफ़्त अकाउंट बनाओ",st_btn2:"स्किल स्कैन दो",
+      f_note:"सदाहक की लर्निंग इंफ्रा — उस ज़ेनरेशन के लिए जो अगला कुछ बनाएगा। हरियाणा में बना, हर जगह खुला।",
+      f_h1:"सीखो",f_h2:"सदाहक",f_h3:"कम्युनिटी",f_c1:"डिस्कॉर्ड",f_c2:"हैक नाइट्स",f_c3:"डेमो डे",
+      f_legal:"आने वाले दौर के लिए पाठ्यक्रम। किसी भविष्य की संस्था से सलाह नहीं ली गई।"}
+  };
+  function setLang(l){
+    var d=T[l]||T.en;
+    document.querySelectorAll("[data-i18n]").forEach(function(el){var k=el.getAttribute("data-i18n");if(d[k])el.textContent=d[k];});
+    document.documentElement.lang=(l==="hi"?"hi":"en");
+    document.querySelectorAll(".lang button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-lang")===l);});
+    try{localStorage.setItem("academy_lang",l);}catch(e){}
+  }
+  document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){setLang(b.getAttribute("data-lang"));});});
+  var saved=null;try{saved=localStorage.getItem("academy_lang");}catch(e){}
+  setLang(saved||"en");
+
+  var nav=document.getElementById("nav"),burger=document.getElementById("burger"),links=document.getElementById("navLinks");
+  window.addEventListener("scroll",function(){nav.classList.toggle("solid",window.scrollY>40);});
+  burger.addEventListener("click",function(){burger.classList.toggle("open");links.classList.toggle("open");});
+  links.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){burger.classList.remove("open");links.classList.remove("open");});});
+
+  document.getElementById("yr").textContent=new Date().getFullYear();
+
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.12});
+  document.querySelectorAll(".reveal").forEach(function(el,i){el.style.transitionDelay=(i%6)*70+"ms";io.observe(el);});
+
+  var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target,target=parseFloat(el.getAttribute("data-count")),suf=el.getAttribute("data-suffix")||"",t0=null,dur=1500;
+    function tick(t){if(!t0)t0=t;var p=Math.min((t-t0)/dur,1),v=target*(1-Math.pow(1-p,3));el.textContent=(v>=100?Math.round(v):v.toFixed(1))+suf;if(p<1)requestAnimationFrame(tick);}
+    requestAnimationFrame(tick);cio.unobserve(el);});},{threshold:.5});
+  document.querySelectorAll("[data-count]").forEach(function(el){cio.observe(el);});
+
+  document.querySelectorAll(".course").forEach(function(card){
+    card.addEventListener("mousemove",function(ev){var r=card.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5;
+      card.style.transform="translateY(-8px) perspective(900px) rotateX("+(y*-6).toFixed(2)+"deg) rotateY("+(x*6).toFixed(2)+"deg)";});
+    card.addEventListener("mouseleave",function(){card.style.transform="";});
+  });
+
+  var core=document.querySelector(".core"),mousemove=false;
+  document.querySelector(".hero-visual").addEventListener("mousemove",function(ev){
+    var r=this.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5;
+    core.style.transform="translate("+(x*22).toFixed(1)+"px,"+(y*22).toFixed(1)+"px)";
+  });
+  document.querySelector(".hero-visual").addEventListener("mouseleave",function(){core.style.transform="";});
+})();
+</script>
+</body>
+</html>
