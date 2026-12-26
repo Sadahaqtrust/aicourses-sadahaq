@@ -89,7 +89,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 
 /* HERO */
 .hero{min-height:100svh;display:flex;align-items:center;padding:130px 0 80px;position:relative;z-index:3}
-.hero-grid{display:grid;grid-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center}
 .pill{display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border-radius:999px;border:1px solid var(--line-hot);background:var(--glass);font-family:var(--fm);font-size:.68rem;letter-spacing:.18em;color:var(--aqua);text-transform:uppercase}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--sun);box-shadow:0 0 12px var(--sun);animation:blink 1.6s infinite}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
@@ -155,6 +155,17 @@ h2{font-family:var(--fd);font-weight:800;font-size:clamp(1.9rem,3.8vw,2.9rem);li
 .lvl.adv{border:1px solid rgba(251,146,60,.45);color:var(--sun)}
 .price{font-family:var(--fm);font-size:.76rem;color:var(--text)}
 .price s{color:var(--dim);margin-right:5px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.chip{font-family:var(--fm);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--glass);color:var(--dim);cursor:pointer;transition:.3s var(--ease)}
+.chip:hover{border-color:var(--line-hot);color:var(--text)}
+.chip.on{border-color:var(--aqua);color:var(--aqua);background:var(--glass-2)}
+.course[hidden]{display:none}
+.course,.course>*,.hero-grid>*,.sec-head,.stat,.feat,.slot,.quote{min-width:0;max-width:100%}
+.course h3,.course p,.prov,.sec-head h2,.sec-head p,h1,.lead,.quote p{overflow-wrap:anywhere;word-break:normal}
+.course-foot{flex-wrap:wrap}
+.open-course{align-self:flex-start;max-width:100%;text-align:center}
+.prov{font-family:var(--fm);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--aqua-lt);margin-bottom:10px}
+.open-course{margin-top:14px}
 
 /* PATH */
 .path{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;margin-top:20px}
@@ -232,6 +243,25 @@ footer{border-top:1px solid var(--line);padding:52px 0 34px;position:relative;z-
   .btn{width:100%}
   .hero-cta{flex-direction:column}
 }
+@media(max-width:480px){
+  .sec{padding:60px 0}
+  .sec-head{margin-bottom:34px}
+  .sec-head p{font-size:.95rem}
+  .chips{gap:8px}
+  #fcChips{margin-bottom:22px}
+  .chip{font-size:.66rem;letter-spacing:.06em;padding:8px 12px}
+  .course{padding:20px}
+  .course h3{font-size:1rem}
+  .course p{font-size:.85rem}
+  .prov{font-size:.62rem;letter-spacing:.1em}
+  .lvl{font-size:.56rem;letter-spacing:.1em;padding:4px 8px}
+  .price{font-size:.72rem}
+  .open-course{align-self:stretch}
+  .pill{font-size:.6rem;letter-spacing:.1em;padding:7px 12px;max-width:100%}
+  .eyebrow{letter-spacing:.18em}
+  .brand-txt small{letter-spacing:.16em}
+  .f-in{gap:24px}
+}
 </style>
 </head>
 <body>
@@ -244,6 +274,7 @@ footer{border-top:1px solid var(--line);padding:52px 0 34px;position:relative;z-
     </a>
     <nav class="nav-links" id="navLinks">
       <a href="#courses" data-i18n="nav_courses">Courses</a>
+      <a href="#free-courses">Free courses</a>
       <a href="#path" data-i18n="nav_path">Path</a>
       <a href="#live" data-i18n="nav_live">Live cohorts</a>
       <a href="#start" data-i18n="nav_start">Start</a>
@@ -366,6 +397,185 @@ footer{border-top:1px solid var(--line);padding:52px 0 34px;position:relative;z-
   </div>
 </section>
 
+<section class="sec" id="free-courses">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Free courses from the web</span>
+      <h2>Free AI courses from around the web.</h2>
+      <p>These courses are run by other providers and are free to learn. They open on the provider's own site, so content and availability are managed by them.</p>
+    </div>
+    <div class="chips reveal" id="fcChips" role="group" aria-label="Filter free courses by level">
+      <button class="chip on" data-filter="all" aria-pressed="true">All</button>
+      <button class="chip" data-filter="beg" aria-pressed="false">Beginner</button>
+      <button class="chip" data-filter="int" aria-pressed="false">Intermediate</button>
+      <button class="chip" data-filter="adv" aria-pressed="false">Advanced</button>
+    </div>
+    <div class="courses" id="fcGrid">
+      <article class="course reveal" data-level="beg">
+        <span class="prov">Google</span>
+        <h3>Machine Learning Crash Course</h3>
+        <p>Google&#x27;s self-paced introduction to machine learning with short lessons and exercises.</p>
+        <div class="course-foot"><span class="lvl beg">Beginner</span><span class="price">Free</span></div>
+        <a class="btn btn-g s open-course" href="https://developers.google.com/machine-learning/crash-course" target="_blank" rel="noopener noreferrer">Open course ↗</a>
+      </article>
+      <article class="course reveal" data-level="beg">
+        <span class="prov">Microsoft</span>
+        <h3>Generative AI for Beginners</h3>
+        <p>A lesson series on building generative AI applications, with code samples.</p>
+        <div class="course-foot"><span class="lvl beg">Beginner</span><span class="price">Free</span></div>
+        <a class="btn btn-g s open-course" href="https://github.com/microsoft/generative-ai-for-beginners" target="_blank" rel="noopener noreferrer">Open course ↗</a>
+      </article>
+      <article class="course reveal" data-level="beg">
+        <span class="prov">Microsoft</span>
+        <h3>AI for Beginners</h3>
+        <p>A curriculum covering neural networks, computer vision and language models, with lessons and labs.</p>
+        <div class="course-foot"><span class="lvl beg">Beginner</span><span class="price">Free</span></div>
+        <a class="btn btn-g s open-course" href="https://github.com/microsoft/AI-For-Beginners" target="_blank" rel="noopener noreferrer">Open course ↗</a>
+      </article>
+      <article class="course reveal" data-level="beg">
+        <span class="prov">Microsoft</span>
+        <h3>Machine Learning for Beginners</h3>
+        <p>A classic machine learning curriculum with lessons, quizzes and projects.</p>
+        <div class="course-foot"><span class="lvl beg">Beginner</span><span class="price">Free</span></div>
+        <a class="btn btn-g s open-course" href="https://github.com/microsoft/ML-For-Beginners" target="_blank" rel="noopener noreferrer">Open course ↗</a>
+      </article>
+      <article class="course reveal" data-level="beg">
+        <span class="prov">Microsoft</span>
+        <h3>AI Agents for Beginners</h3>
+        <p>Lessons on the core ideas and patterns for building AI agents.</p>
+        <div class="course-foot"><span class="lvl beg">Beginner</span><span class="price">Free</span></div>
+        <a class="btn btn-g s open-course" href="https://github.com/microsoft/ai-agents-for-beginners" target="_blank" rel="noopener noreferrer">Open course ↗</a>
+      </article>
+      <article class="course reveal" data-level="int">
+        <span class="prov">fast.ai</span>
+        <h3>Practical Deep Learning for Coders</h3>
+        <p>A code-first deep learning course for people who already know how to program.</p>
+        <div class="course-foot"><span class="lvl int">Intermediate</span><span class="price">Free</span></div>
+        <a class="btn btn-g s open-course" href="https://course.fast.ai/" target="_blank" rel="noopener noreferrer">Open course ↗</a>
+      </article>
+      <article class="course reveal" data-level="int">
+        <span class="prov">Hugging Face</span>
+        <h3>LLM Course</h3>
+        <p>Learn to work with large language models using the Hugging Face libraries.</p>
+        <div class="course-foot"><span class="lvl int">Intermediate</span><span class="price">Free</span></div>
+        <a class="btn btn-g s open-course" href="https://huggingface.co/learn/llm-course" target="_blank" rel="noopener noreferrer">Open course ↗</a>
+      </article>
+      <article class="course reveal" data-level="int">
+        <span class="prov">Hugging Face</span>
+        <h3>AI Agents Course</h3>
+        <p>Learn what agents are and how to build them with popular frameworks.</p>
+        <div class="course-foot"><span class="lvl int">Intermediate</span><span class="price">Free</span></div>
+        <a class="btn btn-g s open-course" href="https://huggingface.co/learn/agents-course" target="_blank" rel="noopener noreferrer">Open course ↗</a>
+      </article>
+      <article class="course reveal" data-level="adv">
+        <span class="prov">Hugging Face</span>
+        <h3>Deep Reinforcement Learning Course</h3>
+        <p>Train agents in simulated environments and learn the main deep RL algorithms.</p>
+        <div class="course-foot"><span class="lvl adv">Advanced</span><span class="price">Free</span></div>
+        <a class="btn btn-g s open-course" href="https://huggingface.co/learn/deep-rl-course" target="_blank" rel="noopener noreferrer">Open course ↗</a>
+      </article>
+      <article class="course reveal" data-level="beg">
+        <span class="prov">Kaggle</span>
+        <h3>Intro to Machine Learning</h3>
+        <p>Short hands-on lessons covering models, validation and random forests.</p>
+        <div class="course-foot"><span class="lvl beg">Beginner</span><span class="price">Free</span></div>
+        <a class="btn btn-g s open-course" href="https://www.kaggle.com/learn/intro-to-machine-learning" target="_blank" rel="noopener noreferrer">Open course ↗</a>
+      </article>
+      <article class="course reveal" data-level="int">
+        <span class="prov">Kaggle</span>
+        <h3>Intro to Deep Learning</h3>
+        <p>Build and train neural networks with TensorFlow and Keras in short exercises.</p>
+        <div class="course-foot"><span class="lvl int">Intermediate</span><span class="price">Free</span></div>
+        <a class="btn btn-g s open-course" href="https://www.kaggle.com/learn/intro-to-deep-learning" target="_blank" rel="noopener noreferrer">Open course ↗</a>
+      </article>
+      <article class="course reveal" data-level="beg">
+        <span class="prov">Kaggle</span>
+        <h3>Intro to AI Ethics</h3>
+        <p>A short look at bias, fairness and responsible AI practice.</p>
+        <div class="course-foot"><span class="lvl beg">Beginner</span><span class="price">Free</span></div>
+        <a class="btn btn-g s open-course" href="https://www.kaggle.com/learn/intro-to-ai-ethics" target="_blank" rel="noopener noreferrer">Open course ↗</a>
+      </article>
+      <article class="course reveal" data-level="beg">
+        <span class="prov">DeepLearning.AI</span>
+        <h3>Short Courses (prompting, RAG, agents)</h3>
+        <p>A catalogue of short courses on prompting, retrieval and agents. Check each course page for what is free.</p>
+        <div class="course-foot"><span class="lvl beg">Beginner</span><span class="price">Free</span></div>
+        <a class="btn btn-g s open-course" href="https://www.deeplearning.ai/short-courses/" target="_blank" rel="noopener noreferrer">Open course ↗</a>
+      </article>
+      <article class="course reveal" data-level="beg">
+        <span class="prov">freeCodeCamp</span>
+        <h3>Machine Learning with Python</h3>
+        <p>A hands-on freeCodeCamp track on machine learning with Python.</p>
+        <div class="course-foot"><span class="lvl beg">Beginner</span><span class="price">Free</span></div>
+        <a class="btn btn-g s open-course" href="https://www.freecodecamp.org/learn/machine-learning-with-python/" target="_blank" rel="noopener noreferrer">Open course ↗</a>
+      </article>
+      <article class="course reveal" data-level="beg">
+        <span class="prov">University of Helsinki</span>
+        <h3>Elements of AI</h3>
+        <p>A non-technical introduction to what AI is and how it affects society.</p>
+        <div class="course-foot"><span class="lvl beg">Beginner</span><span class="price">Free</span></div>
+        <a class="btn btn-g s open-course" href="https://www.elementsofai.com/" target="_blank" rel="noopener noreferrer">Open course ↗</a>
+      </article>
+      <article class="course reveal" data-level="int">
+        <span class="prov">Harvard</span>
+        <h3>CS50&#x27;s Introduction to AI with Python</h3>
+        <p>Search, knowledge, uncertainty, optimization, learning and language in Python.</p>
+        <div class="course-foot"><span class="lvl int">Intermediate</span><span class="price">Free</span></div>
+        <a class="btn btn-g s open-course" href="https://cs50.harvard.edu/ai/" target="_blank" rel="noopener noreferrer">Open course ↗</a>
+      </article>
+      <article class="course reveal" data-level="int">
+        <span class="prov">MIT OpenCourseWare</span>
+        <h3>Artificial Intelligence (6.034)</h3>
+        <p>MIT lectures and materials on classical AI and machine learning methods.</p>
+        <div class="course-foot"><span class="lvl int">Intermediate</span><span class="price">Free</span></div>
+        <a class="btn btn-g s open-course" href="https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/" target="_blank" rel="noopener noreferrer">Open course ↗</a>
+      </article>
+      <article class="course reveal" data-level="adv">
+        <span class="prov">Stanford</span>
+        <h3>CS229 Machine Learning</h3>
+        <p>Stanford&#x27;s graduate-level course on the mathematics and methods of machine learning.</p>
+        <div class="course-foot"><span class="lvl adv">Advanced</span><span class="price">Free</span></div>
+        <a class="btn btn-g s open-course" href="https://cs229.stanford.edu/" target="_blank" rel="noopener noreferrer">Open course ↗</a>
+      </article>
+      <article class="course reveal" data-level="adv">
+        <span class="prov">Stanford</span>
+        <h3>CS231n Deep Learning for Computer Vision</h3>
+        <p>Deep learning for visual recognition, from convolutional networks onward.</p>
+        <div class="course-foot"><span class="lvl adv">Advanced</span><span class="price">Free</span></div>
+        <a class="btn btn-g s open-course" href="https://cs231n.stanford.edu/" target="_blank" rel="noopener noreferrer">Open course ↗</a>
+      </article>
+      <article class="course reveal" data-level="adv">
+        <span class="prov">Stanford</span>
+        <h3>CS224N NLP with Deep Learning</h3>
+        <p>Natural language processing with deep learning, from word vectors to transformers.</p>
+        <div class="course-foot"><span class="lvl adv">Advanced</span><span class="price">Free</span></div>
+        <a class="btn btn-g s open-course" href="https://web.stanford.edu/class/cs224n/" target="_blank" rel="noopener noreferrer">Open course ↗</a>
+      </article>
+      <article class="course reveal" data-level="int">
+        <span class="prov">Andrej Karpathy</span>
+        <h3>Neural Networks: Zero to Hero</h3>
+        <p>A video series that builds neural networks and language models from scratch.</p>
+        <div class="course-foot"><span class="lvl int">Intermediate</span><span class="price">Free</span></div>
+        <a class="btn btn-g s open-course" href="https://karpathy.ai/zero-to-hero.html" target="_blank" rel="noopener noreferrer">Open course ↗</a>
+      </article>
+      <article class="course reveal" data-level="int">
+        <span class="prov">d2l.ai</span>
+        <h3>Dive into Deep Learning</h3>
+        <p>An interactive open book that combines explanations, math and runnable code.</p>
+        <div class="course-foot"><span class="lvl int">Intermediate</span><span class="price">Free</span></div>
+        <a class="btn btn-g s open-course" href="https://d2l.ai/" target="_blank" rel="noopener noreferrer">Open course ↗</a>
+      </article>
+      <article class="course reveal" data-level="beg">
+        <span class="prov">IBM</span>
+        <h3>AI Fundamentals (SkillsBuild)</h3>
+        <p>IBM SkillsBuild&#x27;s catalogue of introductory AI courses.</p>
+        <div class="course-foot"><span class="lvl beg">Beginner</span><span class="price">Free</span></div>
+        <a class="btn btn-g s open-course" href="https://skillsbuild.org/students/course-catalog/artificial-intelligence" target="_blank" rel="noopener noreferrer">Open course ↗</a>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section class="sec" id="path">
   <div class="wrap">
     <div class="sec-head reveal">
@@ -471,6 +681,7 @@ footer{border-top:1px solid var(--line);padding:52px 0 34px;position:relative;z-
       <div class="f-col">
         <h4 data-i18n="f_h1">Learn</h4>
         <a href="#courses" data-i18n="nav_courses">Courses</a>
+        <a href="#free-courses">Free courses</a>
         <a href="#path" data-i18n="nav_path">Path</a>
         <a href="#live" data-i18n="nav_live">Live cohorts</a>
         <a href="#start" data-i18n="nav_start">Start</a>
@@ -611,6 +822,13 @@ footer{border-top:1px solid var(--line);padding:52px 0 34px;position:relative;z-
       card.style.transform="translateY(-8px) perspective(900px) rotateX("+(y*-6).toFixed(2)+"deg) rotateY("+(x*6).toFixed(2)+"deg)";});
     card.addEventListener("mouseleave",function(){card.style.transform="";});
   });
+
+  var chips=document.querySelectorAll("#fcChips .chip"),fcCards=document.querySelectorAll("#fcGrid .course");
+  chips.forEach(function(ch){ch.addEventListener("click",function(){
+    var f=ch.getAttribute("data-filter");
+    chips.forEach(function(c){var on=c===ch;c.classList.toggle("on",on);c.setAttribute("aria-pressed",on?"true":"false");});
+    fcCards.forEach(function(card){card.hidden=!(f==="all"||card.getAttribute("data-level")===f);});
+  });});
 
   var core=document.querySelector(".core"),mousemove=false;
   document.querySelector(".hero-visual").addEventListener("mousemove",function(ev){
