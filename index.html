@@ -89,7 +89,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 
 /* HERO */
 .hero{min-height:100svh;display:flex;align-items:center;padding:130px 0 80px;position:relative;z-index:3}
-.hero-grid{display:grid;grid-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center}
 .pill{display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border-radius:999px;border:1px solid var(--line-hot);background:var(--glass);font-family:var(--fm);font-size:.68rem;letter-spacing:.18em;color:var(--aqua);text-transform:uppercase}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--sun);box-shadow:0 0 12px var(--sun);animation:blink 1.6s infinite}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
@@ -160,6 +160,10 @@ h2{font-family:var(--fd);font-weight:800;font-size:clamp(1.9rem,3.8vw,2.9rem);li
 .chip:hover{border-color:var(--line-hot);color:var(--text)}
 .chip.on{border-color:var(--aqua);color:var(--aqua);background:var(--glass-2)}
 .course[hidden]{display:none}
+.course,.course>*,.hero-grid>*,.sec-head,.stat,.feat,.slot,.quote{min-width:0;max-width:100%}
+.course h3,.course p,.prov,.sec-head h2,.sec-head p,h1,.lead,.quote p{overflow-wrap:anywhere;word-break:normal}
+.course-foot{flex-wrap:wrap}
+.open-course{align-self:flex-start;max-width:100%;text-align:center}
 .prov{font-family:var(--fm);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--aqua-lt);margin-bottom:10px}
 .open-course{margin-top:14px}
 
@@ -238,6 +242,25 @@ footer{border-top:1px solid var(--line);padding:52px 0 34px;position:relative;z-
   .cta{padding:62px 20px}
   .btn{width:100%}
   .hero-cta{flex-direction:column}
+}
+@media(max-width:480px){
+  .sec{padding:60px 0}
+  .sec-head{margin-bottom:34px}
+  .sec-head p{font-size:.95rem}
+  .chips{gap:8px}
+  #fcChips{margin-bottom:22px}
+  .chip{font-size:.66rem;letter-spacing:.06em;padding:8px 12px}
+  .course{padding:20px}
+  .course h3{font-size:1rem}
+  .course p{font-size:.85rem}
+  .prov{font-size:.62rem;letter-spacing:.1em}
+  .lvl{font-size:.56rem;letter-spacing:.1em;padding:4px 8px}
+  .price{font-size:.72rem}
+  .open-course{align-self:stretch}
+  .pill{font-size:.6rem;letter-spacing:.1em;padding:7px 12px;max-width:100%}
+  .eyebrow{letter-spacing:.18em}
+  .brand-txt small{letter-spacing:.16em}
+  .f-in{gap:24px}
 }
 </style>
 </head>
